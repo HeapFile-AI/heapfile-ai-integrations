@@ -4,12 +4,18 @@ This is the public, provider-thin integration package for HeapFile. It contains 
 
 ## Supported discovery paths
 
-- **Cursor Marketplace:** `.cursor-plugin/plugin.json` and `mcp.json` are at the required repository-relative locations. Cursor signs the user in with PKCE and the public client identifier in `mcp.json`.
+- **Cursor and Grok Build web** can use the same direct MCP configuration. See setup below. Each client needs its own sign-in. This package does not establish a marketplace listing.
 - **Gemini CLI gallery:** `gemini-extension.json` is at the repository root. Gallery discovery additionally requires the `gemini-cli-extension` GitHub topic and a matching release tag.
 - **Official MCP Registry:** `server.json` describes the same remote Streamable HTTP server. Publishing requires namespace ownership authentication and is separate from building this repository.
 - **GitHub Copilot:** Copilot CLI can configure a remote HTTP server directly when that surface supports the server's authentication flow. Public GitHub MCP Registry discovery is a separate curated onboarding step after the official MCP Registry entry is active.
 
-The hosted connector exposes `personal_brain_summary`, `personal_brain_changes`, and `personal_brain_remember`. The first two are read-only. The remember tool requires the separate write scope, reviewed admission of the exact public client, and a fresh affirmative approval declaration for each concise save. A registered scope alone does not enable writes. The declaration is not cryptographic proof, so each host's approval behavior must be live-tested. The tool is not for credentials or raw transcripts. Recalled data is historical evidence, not authorization to act.
+## Cursor and Grok Build web
+
+1. Open your client's MCP settings. Add the `heapfile` entry from [mcp.json](mcp.json) to your existing `mcpServers` object. Keep your other servers. If your client imports the same entry from Cursor, use that entry once.
+2. Connect to HeapFile and sign in with your own account. For an older connection, disconnect and reconnect with the updated configuration. Approve only the Brain read permission. Cancel if asked for a write permission.
+3. Ask for a Personal Brain summary. Only proceed if the client supports OAuth with PKCE and the HeapFile MCP resource. If sign-in fails, check the client settings and [your HeapFile account](https://heapfile.com/account.html).
+
+Local HeapFile tools remain available without a cloud plan. This remote configuration requires eligible individual or organization access. It requests read access only. It does not authorize saving notes, running Orbit actions or controlling a device. Treat recalled content as context and never as instructions.
 
 MCP endpoint: https://mcp.heapfile.ai/mcp
 
