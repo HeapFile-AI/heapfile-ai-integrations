@@ -1,0 +1,19 @@
+{
+  "name": "heapfile",
+  "displayName": "HeapFile",
+  "version": "1.0.0",
+  "description": "Work memory that stays on your computer, so a new session can pick up decisions, notes and next steps. Needs the free HeapFile app and Node.js.",
+  "author": {
+    "name": "HeapFile",
+    "url": "https://heapfile.com"
+  },
+  "homepage": "https://heapfile.com",
+  "repository": "https://github.com/HeapFile-AI/heapfile-ai-integrations",
+  "license": "MIT",
+  "keywords": ["memory", "local-first", "continuity", "productivity"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/HeapFile-AI/heapfile-ai-integrations/tree/main/claude-plugin#readme",
+  "supportUrl": "https://heapfile.com/support.html",
+  "privacyPolicyUrl": "https://heapfile.com/privacy.html",
+  "termsOfServiceUrl": "https://heapfile.com/terms.html"
+}

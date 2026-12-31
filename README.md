@@ -44,9 +44,13 @@ Questions: [FAQ](https://heapfile.com/faq.html?utm_source=github&utm_medium=read
 
 The extension is a small launcher, not the app. It starts the memory server inside the installed app, and if the app is missing it says where to get it. If HeapFile's own setup already connected Claude Desktop, you do not need the extension.
 
+## Claude Code and Cowork plugin
+
+[claude-plugin](claude-plugin/) packages the same launcher as a Claude plugin, for Claude Code and for Cowork sessions that run on your computer. Claude chat does not start local servers. It is not listed in Anthropic's directory.
+
 ## What this repository is
 
-The HeapFile app is not open source. This repository is the public integration package for HeapFile. It holds manifests, onboarding guidance, brand images, an OAuth reference to HeapFile's hosted MCP service (a paid cloud function), and the small MIT-licensed launcher in [mcpb](mcpb/) that starts the free local server of the installed app. It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, compiled executable, or lifecycle hook.
+The HeapFile app is not open source. This repository is the public integration package for HeapFile. It holds manifests, onboarding guidance, brand images, an OAuth reference to HeapFile's hosted MCP service (a paid cloud function), and the small MIT-licensed launcher that starts the free local server of the installed app, shipped in [mcpb](mcpb/) and [claude-plugin](claude-plugin/). It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, compiled executable, or lifecycle hook.
 
 ## Supported discovery paths
 
