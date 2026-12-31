@@ -35,15 +35,24 @@ What HeapFile remembers is saved on your computer by default. When you use an on
 
 Questions: [FAQ](https://heapfile.com/faq.html?utm_source=github&utm_medium=readme) and [support](https://heapfile.com/support.html?utm_source=github&utm_medium=readme). For a problem with the files in this repository, open an issue here.
 
+## Claude Desktop extension
+
+`heapfile.mcpb` adds HeapFile's free local memory to Claude Desktop without editing any settings file.
+
+1. Install the [HeapFile app](https://heapfile.com/download.html?utm_source=github&utm_medium=mcpb) on Windows or Mac.
+2. Download [heapfile.mcpb](https://github.com/HeapFile-AI/heapfile-ai-integrations/releases/download/mcpb-v1.1.0/heapfile.mcpb) and open it with Claude Desktop.
+
+The extension is a small launcher, not the app. It starts the memory server inside the installed app, and if the app is missing it says where to get it. If HeapFile's own setup already connected Claude Desktop, you do not need the extension.
+
 ## What this repository is
 
-The HeapFile app is not open source. This repository is the public integration package for HeapFile's hosted MCP service, which is a paid cloud function. It contains only manifests, onboarding guidance, brand images, and an OAuth reference to that service. It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, executable, or lifecycle hook.
+The HeapFile app is not open source. This repository is the public integration package for HeapFile. It holds manifests, onboarding guidance, brand images, an OAuth reference to HeapFile's hosted MCP service (a paid cloud function), and the small MIT-licensed launcher in [mcpb](mcpb/) that starts the free local server of the installed app. It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, compiled executable, or lifecycle hook.
 
 ## Supported discovery paths
 
 - **Cursor and Grok Build web** can use the same direct MCP configuration. See setup below. Each client needs its own sign-in. This package does not establish a marketplace listing.
 - **Gemini CLI gallery:** `gemini-extension.json` is at the repository root. Gallery discovery additionally requires the `gemini-cli-extension` GitHub topic and a matching release tag.
-- **Official MCP Registry:** `server.json` describes the same remote Streamable HTTP server. Publishing requires namespace ownership authentication and is separate from building this repository.
+- **Official MCP Registry:** `server.json` lists the free local server as an MCPB package and the same remote Streamable HTTP server. Publishing requires namespace ownership authentication and is separate from building this repository.
 - **GitHub Copilot:** Copilot CLI can configure a remote HTTP server directly when that surface supports the server's authentication flow. Public GitHub MCP Registry discovery is a separate curated onboarding step after the official MCP Registry entry is active.
 
 ## Cursor and Grok Build web

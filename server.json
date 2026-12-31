@@ -2,13 +2,23 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.HeapFile-AI/heapfile-memory",
   "title": "HeapFile",
-  "description": "Remote MCP service for evidence-backed work memory and continuity.",
-  "version": "1.0.0",
+  "description": "Work memory for your AI apps: free local server via the HeapFile app, or a paid hosted one.",
+  "version": "1.1.0",
   "websiteUrl": "https://heapfile.ai",
   "repository": {
     "url": "https://github.com/HeapFile-AI/heapfile-ai-integrations",
     "source": "github"
   },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/HeapFile-AI/heapfile-ai-integrations/releases/download/mcpb-v1.1.0/heapfile.mcpb",
+      "fileSha256": "4c5155f497caf2ec9d06284b7626879c570a7dabae3a41bc900c3f79e1b8dd9b",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

@@ -1,0 +1,44 @@
+{
+  "manifest_version": "0.3",
+  "name": "heapfile-local",
+  "display_name": "HeapFile",
+  "version": "1.1.0",
+  "description": "Memory for the AI you already use, saved on your computer. Needs the free HeapFile app.",
+  "long_description": "HeapFile saves your decisions, notes and next steps on your own computer, so a new chat can pick up where the last one stopped.\n\n**Install the free HeapFile app first:** [heapfile.com/download.html](https://heapfile.com/download.html) (Windows or Mac, no account needed). Then add this extension. It is a small launcher that starts the memory server inside the installed app. If the app is missing, it tells you where to get it.\n\nThe launcher in this bundle is open source under the MIT license. The HeapFile app is a separate download and is not open source. If HeapFile's own setup already connected Claude Desktop, you do not need this extension.",
+  "author": {
+    "name": "HeapFile",
+    "url": "https://heapfile.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HeapFile-AI/heapfile-ai-integrations.git"
+  },
+  "homepage": "https://heapfile.com",
+  "documentation": "https://heapfile.com/docs.html",
+  "support": "https://heapfile.com/support.html",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "prepare_work", "description": "Recall earlier notes, decisions and open work for a task." },
+    { "name": "brain_search", "description": "Search what HeapFile has saved." },
+    { "name": "remember", "description": "Save a finding or decision for later sessions." }
+  ],
+  "tools_generated": true,
+  "keywords": ["memory", "local-first", "continuity", "productivity"],
+  "license": "MIT",
+  "privacy_policies": ["https://heapfile.com/privacy.html"],
+  "compatibility": {
+    "platforms": ["win32", "darwin"],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}
