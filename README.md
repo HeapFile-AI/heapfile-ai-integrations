@@ -1,6 +1,43 @@
-# HeapFile AI integrations
+# HeapFile
 
-This is the public, provider-thin integration package for HeapFile. It contains only manifests, onboarding guidance, the approved brand asset, and an OAuth reference to HeapFile's hosted MCP service. It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, executable, or lifecycle hook.
+**Memory for the AI you already use. Free on your computer.**
+
+You explain your project to an AI. The chat ends. Tomorrow you explain it all again.
+
+HeapFile fixes that. It saves your decisions, notes and next steps on your own computer, not just in one chat. A new session asks for the part it needs and picks up from there.
+
+**[Download HeapFile](https://heapfile.com/download.html?utm_source=github&utm_medium=readme)** for Windows or Mac, with no account needed. Linux needs a free account.
+
+[![A finished conversation copied as a local handoff in HeapFile Workspaces. Real product screen with demo data.](assets/workspaces-handoff.png)](https://heapfile.com/features.html?utm_source=github&utm_medium=readme)
+
+## What you get
+
+- **Memory.** Save what you decided and why. Ask for it next month and see where it came from.
+- **Workspaces.** Open a project, ask about it in plain words, and pick up the conversation later.
+- **Works with the AI apps you have.** Claude Desktop, Claude Code, Codex, GitHub Copilot CLI, Gemini CLI and VS Code. You pick which ones.
+- **Orbit.** Lets your AI work in your apps while you watch. You approve first. Sending, paying and signing in stay with you.
+- **Meeting Assist.** Writes down decisions and who promised what. It is off until you turn it on.
+- **Local AI.** For work you want to keep off the internet, HeapFile also works with AI that runs on your own computer.
+
+## Free and paid
+
+Everything that runs on your computer is free on every plan. Cloud functions and app connectors are the paid part. HeapFile does not include a subscription to Claude, ChatGPT or any other AI service.
+
+## Where your data is
+
+What HeapFile remembers is saved on your computer by default. When you use an online AI, the company behind it receives what goes into that chat, including anything HeapFile gives it.
+
+## Get started
+
+1. [Download HeapFile](https://heapfile.com/download.html?utm_source=github&utm_medium=readme) and run the installer. It installs for your user only.
+2. Connect your AI app with the [setup guide](https://heapfile.com/docs.html?utm_source=github&utm_medium=readme).
+3. Work as usual. In a new session, ask what was decided last time.
+
+Questions: [FAQ](https://heapfile.com/faq.html?utm_source=github&utm_medium=readme) and [support](https://heapfile.com/support.html?utm_source=github&utm_medium=readme). For a problem with the files in this repository, open an issue here.
+
+## What this repository is
+
+The HeapFile app is not open source. This repository is the public integration package for HeapFile's hosted MCP service, which is a paid cloud function. It contains only manifests, onboarding guidance, brand images, and an OAuth reference to that service. It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, executable, or lifecycle hook.
 
 ## Supported discovery paths
 
