@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          unexpected="$(git ls-files | grep -Ev '^(\.cursor-plugin/plugin\.json|\.github/workflows/public-package\.yml|\.github/workflows/publish-mcp-registry\.yml|GEMINI\.md|LICENSE|README\.md|assets/heapfile\.png|assets/workspaces-handoff\.png|gemini-extension\.json|mcp\.json|server\.json|mcpb/(manifest\.json|build\.py|test_mcpb\.py|test_claude_plugin\.py|README\.md|\.gitignore|server/(index|launcher)\.js)|claude-plugin/(\.claude-plugin/plugin\.json|\.mcp\.json|LICENSE|README\.md|icon\.png|server/(index|launcher)\.js))$' || true)"
+          unexpected="$(git ls-files | grep -Ev '^(\.cursor-plugin/plugin\.json|\.github/workflows/public-package\.yml|\.github/workflows/publish-mcp-registry\.yml|GEMINI\.md|LICENSE|README\.md|assets/heapfile\.png|assets/workspaces-handoff\.png|gemini-extension\.json|mcp\.json|server\.json|mcpb/(manifest\.json|build\.py|test_mcpb\.py|test_claude_plugin\.py|README\.md|\.gitignore|server/(index|launcher)\.js)|claude-plugin/(\.claude-plugin/plugin\.json|\.mcp\.json|LICENSE|README\.md|icon\.png|server/(index|launcher)\.js)|antigravity-plugin/(plugin\.json|mcp_config\.json|LICENSE|README\.md|assets/logo\.png|skills/heapfile-memory/SKILL\.md))$' || true)"
           if [ -n "$unexpected" ]; then
             echo "::error::Unexpected public package path(s); private runtime/source is not admitted."
             printf '%s\n' "$unexpected"
@@ -45,6 +45,8 @@ jobs:
               Path("mcpb/manifest.json"),
               Path("claude-plugin/.claude-plugin/plugin.json"),
               Path("claude-plugin/.mcp.json"),
+              Path("antigravity-plugin/plugin.json"),
+              Path("antigravity-plugin/mcp_config.json"),
           ]
           documents = {str(path): json.loads(path.read_text(encoding="utf-8")) for path in files}
 
@@ -67,6 +69,8 @@ jobs:
               raise SystemExit("mcp.json endpoint drifted")
           if documents["gemini-extension.json"]["mcpServers"]["heapfile"]["url"] != endpoint:
               raise SystemExit("gemini-extension.json endpoint drifted")
+          if documents["antigravity-plugin/mcp_config.json"]["mcpServers"] != {"cloud": {"serverUrl": endpoint}}:
+              raise SystemExit("antigravity-plugin endpoint drifted")
           if documents["server.json"]["remotes"] != [{"type": "streamable-http", "url": endpoint}]:
               raise SystemExit("server.json endpoint drifted")
           if documents[".cursor-plugin/plugin.json"]["mcpServers"] != "./mcp.json":
