@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "heapfile",
+  "displayName": "HeapFile",
+  "version": "1.0.0",
+  "description": "Pick up where earlier sessions stopped: read your HeapFile work notes and propose new ones. Needs a paid HeapFile plan and Cloud sync.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Use HeapFile to tell me how many notes I have saved and what dates they cover",
+    "Read my HeapFile changes and list the decisions in them",
+    "Save to HeapFile what we just decided, and why"
+  ],
+  "author": {
+    "name": "HeapFile",
+    "url": "https://heapfile.com"
+  },
+  "homepage": "https://heapfile.com",
+  "repository": "https://github.com/HeapFile-AI/heapfile-ai-integrations",
+  "license": "MIT",
+  "keywords": ["memory", "notes", "continuity", "context", "productivity"]
+}

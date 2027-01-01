@@ -48,6 +48,10 @@ The extension is a small launcher, not the app. It starts the memory server insi
 
 [claude-plugin](claude-plugin/) packages the same launcher as a Claude plugin, for Claude Code and for Cowork sessions that run on your computer. Claude chat does not start local servers. It is not listed in Anthropic's directory.
 
+## Antigravity plugin
+
+[antigravity-plugin](antigravity-plugin/) connects Google Antigravity to HeapFile's hosted MCP service, which is a paid cloud function. The free HeapFile app can connect Antigravity on your computer without it. It is not listed in Antigravity's Marketplace.
+
 ## What this repository is
 
 The HeapFile app is not open source. This repository is the public integration package for HeapFile. It holds manifests, onboarding guidance, brand images, an OAuth reference to HeapFile's hosted MCP service (a paid cloud function), and the small MIT-licensed launcher that starts the free local server of the installed app, shipped in [mcpb](mcpb/) and [claude-plugin](claude-plugin/). It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, compiled executable, or lifecycle hook.
