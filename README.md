@@ -52,6 +52,16 @@ The extension is a small launcher, not the app. It starts the memory server insi
 
 [antigravity-plugin](antigravity-plugin/) connects Google Antigravity to HeapFile's hosted MCP service, which is a paid cloud function. The free HeapFile app can connect Antigravity on your computer without it. It is not listed in Antigravity's Marketplace.
 
+## Cursor and Grok Build plugin
+
+The plugin at the root of this repository ([.cursor-plugin/plugin.json](.cursor-plugin/plugin.json)) starts the free local memory server inside the installed HeapFile app. It needs no account and no paid plan.
+
+1. Install the [HeapFile app](https://heapfile.com/download.html?utm_source=github&utm_medium=cursor) and Node.js.
+2. Add the plugin in your app, then start a new session.
+3. Ask for `heapfile_status` to confirm it is running.
+
+The plugin does not use the paid hosted service. It is not listed in the Cursor or Grok marketplace.
+
 ## What this repository is
 
 The HeapFile app is not open source. This repository is the public integration package for HeapFile. It holds manifests, onboarding guidance, brand images, an OAuth reference to HeapFile's hosted MCP service (a paid cloud function), and the small MIT-licensed launcher that starts the free local server of the installed app, shipped in [mcpb](mcpb/) and [claude-plugin](claude-plugin/). It contains no HeapFile runtime, Brain implementation, storage code, private prompts, credentials, client secret, compiled executable, or lifecycle hook.
@@ -63,7 +73,7 @@ The HeapFile app is not open source. This repository is the public integration p
 - **Official MCP Registry:** `server.json` lists the free local server as an MCPB package and the same remote Streamable HTTP server. Publishing requires namespace ownership authentication and is separate from building this repository.
 - **GitHub Copilot:** Copilot CLI can configure a remote HTTP server directly when that surface supports the server's authentication flow. Public GitHub MCP Registry discovery is a separate curated onboarding step after the official MCP Registry entry is active.
 
-## Cursor and Grok Build web
+## Hosted connector for Cursor and Grok Build web
 
 1. Open your client's MCP settings. Add the `heapfile` entry from [mcp.json](mcp.json) to your existing `mcpServers` object. Keep your other servers. If your client imports the same entry from Cursor, use that entry once.
 2. Connect to HeapFile and sign in with your own account. For an older connection, disconnect and reconnect with the updated configuration. Approve only the Brain read permission. Cancel if asked for a write permission.
