@@ -1,20 +1,20 @@
 {
-  "name": "heapfile-work-memory",
-  "description": "Carry verified work context across supported AI clients with HeapFile.",
-  "version": "1.0.0",
+  "name": "heapfile",
+  "description": "Work memory that stays on your computer, so a new session can pick up decisions, notes and next steps. Free. Needs the free HeapFile app and Node.js.",
+  "version": "1.1.0",
   "author": {
     "name": "HeapFile",
-    "email": "admin@heapfile.com"
+    "email": "hello@heapfile.com"
   },
-  "homepage": "https://heapfile.ai",
+  "homepage": "https://heapfile.com",
   "repository": "https://github.com/HeapFile-AI/heapfile-ai-integrations",
   "license": "MIT",
-  "logo": "assets/heapfile.png",
+  "logo": "claude-plugin/icon.png",
   "keywords": [
     "memory",
+    "local-first",
     "continuity",
-    "evidence",
     "productivity"
   ],
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./cursor-mcp.json"
 }

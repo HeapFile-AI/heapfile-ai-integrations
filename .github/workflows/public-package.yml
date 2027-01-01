@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          unexpected="$(git ls-files | grep -Ev '^(\.cursor-plugin/plugin\.json|\.github/workflows/public-package\.yml|\.github/workflows/publish-mcp-registry\.yml|GEMINI\.md|LICENSE|README\.md|assets/heapfile\.png|assets/workspaces-handoff\.png|gemini-extension\.json|mcp\.json|server\.json|mcpb/(manifest\.json|build\.py|test_mcpb\.py|test_claude_plugin\.py|README\.md|\.gitignore|server/(index|launcher)\.js)|claude-plugin/(\.claude-plugin/plugin\.json|\.mcp\.json|LICENSE|README\.md|icon\.png|server/(index|launcher)\.js)|antigravity-plugin/(plugin\.json|mcp_config\.json|LICENSE|README\.md|assets/logo\.png|skills/heapfile-memory/SKILL\.md))$' || true)"
+          unexpected="$(git ls-files | grep -Ev '^(\.cursor-plugin/plugin\.json|cursor-mcp\.json|\.github/workflows/public-package\.yml|\.github/workflows/publish-mcp-registry\.yml|GEMINI\.md|LICENSE|README\.md|assets/heapfile\.png|assets/workspaces-handoff\.png|gemini-extension\.json|mcp\.json|server\.json|mcpb/(manifest\.json|build\.py|test_mcpb\.py|test_claude_plugin\.py|README\.md|\.gitignore|server/(index|launcher)\.js)|claude-plugin/(\.claude-plugin/plugin\.json|\.mcp\.json|LICENSE|README\.md|icon\.png|server/(index|launcher)\.js)|antigravity-plugin/(plugin\.json|mcp_config\.json|LICENSE|README\.md|assets/logo\.png|skills/heapfile-memory/SKILL\.md))$' || true)"
           if [ -n "$unexpected" ]; then
             echo "::error::Unexpected public package path(s); private runtime/source is not admitted."
             printf '%s\n' "$unexpected"
@@ -39,6 +39,7 @@ jobs:
 
           files = [
               Path(".cursor-plugin/plugin.json"),
+              Path("cursor-mcp.json"),
               Path("gemini-extension.json"),
               Path("mcp.json"),
               Path("server.json"),
@@ -73,8 +74,11 @@ jobs:
               raise SystemExit("antigravity-plugin endpoint drifted")
           if documents["server.json"]["remotes"] != [{"type": "streamable-http", "url": endpoint}]:
               raise SystemExit("server.json endpoint drifted")
-          if documents[".cursor-plugin/plugin.json"]["mcpServers"] != "./mcp.json":
+          if documents[".cursor-plugin/plugin.json"]["mcpServers"] != "./cursor-mcp.json":
               raise SystemExit("Cursor manifest no longer references the reviewed MCP manifest")
+          local = documents["cursor-mcp.json"]["mcpServers"]
+          if local != {"heapfile": {"command": "node", "args": ["${CURSOR_PLUGIN_ROOT}/claude-plugin/server/index.js"]}}:
+              raise SystemExit("Cursor plugin must start only the free local launcher")
           print("public package boundary and manifests passed")
           PY
       - name: Test the local MCPB bundle
