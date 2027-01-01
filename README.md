@@ -40,7 +40,7 @@ Questions: [FAQ](https://heapfile.com/faq.html?utm_source=github&utm_medium=read
 `heapfile.mcpb` adds HeapFile's free local memory to Claude Desktop without editing any settings file.
 
 1. Install the [HeapFile app](https://heapfile.com/download.html?utm_source=github&utm_medium=mcpb) on Windows or Mac.
-2. Download [heapfile.mcpb](https://github.com/HeapFile-AI/heapfile-ai-integrations/releases/download/mcpb-v1.1.0/heapfile.mcpb) and open it with Claude Desktop.
+2. Download [heapfile.mcpb](https://github.com/HeapFile-AI/heapfile-ai-integrations/releases/download/mcpb-v1.1.0/heapfile.mcpb). In Claude Desktop, open **Settings > Extensions > Advanced settings**, click **Install Extension…** and choose the file. In newer versions, **Extensions** is under **Settings > Desktop app**: click **Manage** next to it.
 
 The extension is a small launcher, not the app. It starts the memory server inside the installed app, and if the app is missing it says where to get it. If HeapFile's own setup already connected Claude Desktop, you do not need the extension.
 
